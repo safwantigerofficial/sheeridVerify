@@ -11,11 +11,15 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
+# Copy package files and install node modules
 COPY package.json package-lock.json ./
 RUN npm ci
-RUN npm run browser:install
 
+# COPY ALL FILES FIRST so the scripts folder exists
 COPY . .
+
+# NOW run the browser install script
+RUN npm run browser:install
 
 EXPOSE 8080
 
