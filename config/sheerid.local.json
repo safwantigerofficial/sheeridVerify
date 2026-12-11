@@ -1,0 +1,5 @@
+{
+  "app": "sheerid",
+  "url": "https://my.sheerid.com/rest/v2/verification/REPLACE_WITH_YOUR_ID",
+  "web": { "concurrency": 1 }
+}
